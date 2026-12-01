@@ -1,0 +1,66 @@
+﻿@model IEnumerable<MusicMVC_MIST450sec1A4.Models.Song>
+
+<div class="container card px-5 py-4 shadow-lg">
+    <h1>Songs</h1>
+
+    <div class="mb-3">
+        <a asp-action="Create" class="btn btn-outline-success">Add New Song</a>
+    </div>
+
+    <form asp-action="Index" method="get">
+        <div class="row mb-3">
+            <div class="col-md-3">
+                <input type="text" name="searchTerm" value="@ViewData["SearchTerm"]"
+                       placeholder="Song or Album" class="form-control" />
+            </div>
+            <div class="col-md-3">
+                <input type="text" name="artistName" value="@ViewData["ArtistName"]"
+                       placeholder="Artist" class="form-control" />
+            </div>
+            <div class="col-md-3">
+                <input type="text" name="genre" value="@ViewData["Genre"]"
+                       placeholder="Genre" class="form-control" />
+            </div>
+            <div class="col-md-3">
+                <input type="text" name="mood" value="@ViewData["Mood"]"
+                       placeholder="Mood" class="form-control" />
+            </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary mb-3">Search</button>
+    </form>
+
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Title</th>
+                <th>Artist</th>
+                <th>Album</th>
+                <th>Genre</th>
+                <th>Mood</th>
+                <th>Duration</th>
+                <th>Release Year</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var song in Model)
+            {
+                <tr>
+                    <td>@song.Title</td>
+                    <td>@song.Artist</td>
+                    <td>@song.Album</td>
+                    <td>@song.Genre</td>
+                    <td>@song.Mood</td>
+                    <td>@song.Duration</td>
+                    <td>@song.ReleaseYear</td>
+                    <td>
+                        <a asp-action="Details" asp-route-id="@song.SongId">Details</a> |
+                        <a asp-action="Edit" asp-route-id="@song.SongId">Edit</a> |
+                        <a asp-action="Delete" asp-route-id="@song.SongId">Delete</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

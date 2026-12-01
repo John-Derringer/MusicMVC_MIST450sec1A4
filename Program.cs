@@ -1,3 +1,7 @@
+using MusicMVC_MIST450sec1A4.Data;
+using MusicMVC_MIST450sec1A4.Services;
+using Microsoft.EntityFrameworkCore;
+
 namespace MusicMVC_MIST450sec1A4
 {
     public class Program
@@ -8,6 +12,15 @@ namespace MusicMVC_MIST450sec1A4
 
             // Add services to the container.
             builder.Services.AddControllersWithViews();
+            builder.Services.AddHttpClient<NOAAWeatherService>();
+            builder.Services.AddScoped<MusicRecommendationsService>();
+
+            // Database connection
+            var connectionString = builder.Configuration.GetConnectionString
+                ("DefaultConnection");
+
+            builder.Services.AddDbContext<MusicDbContext>(options =>
+                options.UseSqlServer(connectionString));
 
             var app = builder.Build();
 
@@ -15,7 +28,6 @@ namespace MusicMVC_MIST450sec1A4
             if (!app.Environment.IsDevelopment())
             {
                 app.UseExceptionHandler("/Home/Error");
-                // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
                 app.UseHsts();
             }
 

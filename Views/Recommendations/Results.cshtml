@@ -1,0 +1,69 @@
+﻿@model MusicMVC_MIST450sec1A4.Models.RecommendationViewModel
+
+@{
+    ViewData["Title"] = "Music Recommendation Results";
+}
+
+<div class="container card px-5 py-4 shadow-lg mx-auto">
+    <h1>Weather-Based Music Recommendations</h1>
+
+    <h4>Weather for @Model.SelectedCity</h4>
+
+    <p><strong>Temperature:</strong> @Model.Weather.Temperature°@Model.Weather.TemperatureUnit</p>
+
+    <p><strong>Conditions:</strong> @Model.Weather.WeatherCondition</p>
+
+    <p><strong>Wind Speed:</strong> @Model.Weather.WindSpeed @Model.Weather.WindSpeedUnit</p>
+
+    <p><strong>Forecast Date:</strong> @Model.Weather.ForecastDate</p>
+
+    <hr />
+
+    <h3>Recommended Genres</h3>
+
+    <ul>
+        @foreach (var genre in Model.RecommendedGenres)
+        {
+            <li>@genre</li>
+        }
+    </ul>
+
+    <h3>Recommended Songs</h3>
+
+    @if (Model.RecommendedSongs.Any())
+    {
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Song</th>
+                    <th>Artist</th>
+                    <th>Album</th>
+                    <th>Genre</th>
+                    <th>Mood</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var song in Model.RecommendedSongs)
+                {
+                    <tr>
+                        <td>@song.Title</td>
+                        <td>@song.Artist</td>
+                        <td>@song.Album</td>
+                        <td>@song.Genre</td>
+                        <td>@song.Mood</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+    else
+    {
+        <p>No matching songs were found in your music library.</p>
+    }
+
+    <a asp-controller="Recommendations"
+       asp-action="Index"
+       class="btn btn-primary">
+        Search Another City
+    </a>
+</div>

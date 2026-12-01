@@ -1,0 +1,26 @@
+﻿@{
+    ViewData["Title"] = "Music Recommendations";
+}
+
+<div class="container card px-5 py-4 shadow-lg mx-auto">
+    <h1>Weather-Based Music Recommendations</h1>
+
+    <p>
+        Enter your city to receive music recommendations
+        based on the local weather.
+    </p>
+
+    <form asp-controller="Recommendations" asp-action="Results" method="post">
+        <div class="row mb-3">
+            <label class="col-md-3 col-form-label">City</label>
+            <div class="col-md-9">
+                <input type="text" name="city" class="form-control"
+                       placeholder="Enter your city" required />
+            </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary">
+            Get Recommendations
+        </button>
+    </form>
+</div>

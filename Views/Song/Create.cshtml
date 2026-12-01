@@ -1,0 +1,62 @@
+﻿@model MusicMVC_MIST450sec1A4.Models.Song
+
+<div class="container card px-5 shadow-lg col-md-8">
+    <h1>Add New Song</h1>
+
+    <form asp-action="Create">
+        <div class="row mb-3">
+            <label asp-for="Title" class="col-md-2 col-form-label"></label>
+            <div class="col-md-10">
+                <input asp-for="Title" class="form-control" />
+            </div>
+        </div>
+
+        <div class="row mb-3">
+            <label asp-for="Artist" class="col-md-2 col-form-label"></label>
+            <div class="col-md-10">
+                <input asp-for="Artist" class="form-control" />
+            </div>
+        </div>
+
+        <div class="row mb-3">
+            <label asp-for="Album" class="col-md-2 col-form-label"></label>
+            <div class="col-md-10">
+                <input asp-for="Album" class="form-control" />
+            </div>
+        </div>
+
+        <div class="row mb-3">
+            <label asp-for="Genre" class="col-md-2 col-form-label"></label>
+            <div class="col-md-10">
+                <input asp-for="Genre" class="form-control" />
+            </div>
+        </div>
+
+        <div class="row mb-3">
+            <label asp-for="Mood" class="col-md-2 col-form-label"></label>
+            <div class="col-md-10">
+                <input asp-for="Mood" class="form-control" />
+            </div>
+        </div>
+
+        <div class="row mb-3">
+            <label asp-for="Duration" class="col-md-2 col-form-label"></label>
+            <div class="col-md-10">
+                <input asp-for="Duration" class="form-control" />
+            </div>
+        </div>
+
+        <div class="row mb-3">
+            <label asp-for="ReleaseYear" class="col-md-2 col-form-label"></label>
+            <div class="col-md-10">
+                <input asp-for="ReleaseYear" class="form-control" />
+            </div>
+        </div>
+
+        <div class="mb-3">
+            <button type="submit" class="btn btn-outline-success w-100">
+                Add Song
+            </button>
+        </div>
+    </form>
+</div>

@@ -1,0 +1,62 @@
+﻿@model MusicMVC_MIST450sec1A4.Models.Song
+
+<div class="container card px-5 shadow-lg mx-auto">
+    <h1>Song Details</h1>
+
+    <input type="hidden" asp-for="SongId" />
+
+    <div class="row mb-3">
+        <label asp-for="Title" class="col-md-4 col-form-label"></label>
+        <div class="col-md-8">
+            <input asp-for="Title" readonly class="form-control" />
+        </div>
+    </div>
+
+    <div class="row mb-3">
+        <label asp-for="Artist" class="col-md-4 col-form-label"></label>
+        <div class="col-md-8">
+            <input asp-for="Artist" readonly class="form-control" />
+        </div>
+    </div>
+
+    <div class="row mb-3">
+        <label asp-for="Album" class="col-md-4 col-form-label"></label>
+        <div class="col-md-8">
+            <input asp-for="Album" readonly class="form-control" />
+        </div>
+    </div>
+
+    <div class="row mb-3">
+        <label asp-for="Genre" class="col-md-4 col-form-label"></label>
+        <div class="col-md-8">
+            <input asp-for="Genre" readonly class="form-control" />
+        </div>
+    </div>
+
+    <div class="row mb-3">
+        <label asp-for="Mood" class="col-md-4 col-form-label"></label>
+        <div class="col-md-8">
+            <input asp-for="Mood" readonly class="form-control" />
+        </div>
+    </div>
+
+    <div class="row mb-3">
+        <label asp-for="Duration" class="col-md-4 col-form-label"></label>
+        <div class="col-md-8">
+            <input asp-for="Duration" readonly class="form-control" />
+        </div>
+    </div>
+
+    <div class="row mb-3">
+        <label asp-for="ReleaseYear" class="col-md-4 col-form-label"></label>
+        <div class="col-md-8">
+            <input asp-for="ReleaseYear" readonly class="form-control" />
+        </div>
+    </div>
+
+    <div class="row mb-3">
+        <a asp-controller="Song" asp-action="Index" class="btn btn-secondary">
+            Back to Songs
+        </a>
+    </div>
+</div>
